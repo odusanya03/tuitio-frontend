@@ -5,6 +5,8 @@ import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { WalletButton } from "@/components/WalletButton";
 import { BackendStatus } from "@/components/BackendStatus";
+import { CommandPalette } from "@/components/CommandPalette";
+import { buildRootMetadata } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,9 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tuitio — milestone-gated tuition escrow on Stellar",
-  description:
-    "Sponsors fund school terms into escrow. Money releases only to verified institutions, one term at a time.",
+  ...buildRootMetadata(),
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
@@ -62,7 +62,10 @@ export default function RootLayout({
                   <Link href="/admin" className="hover:text-neutral-100">Disputes</Link>
                 </div>
               </div>
-              <WalletButton />
+              <div className="flex items-center gap-3">
+                <CommandPalette />
+                <WalletButton />
+              </div>
             </nav>
           </header>
           <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>

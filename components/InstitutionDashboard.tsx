@@ -14,6 +14,7 @@ import { env } from "@/lib/env";
 import { fallbackTokenMetadata, formatTokenTotals } from "@/lib/token";
 import { CopyButton } from "./CopyButton";
 import { TokenAmount } from "./TokenAmount";
+import { InstitutionListSkeleton } from "./Skeleton";
 
 export function InstitutionDashboard() {
   const { address, connect, connecting } = useWallet();
@@ -97,7 +98,14 @@ export function InstitutionDashboard() {
   }
 
   if (error) return <p className="text-sm text-red-400">{error}</p>;
-  if (rows === null) return <p className="text-sm text-neutral-400">Loading…</p>;
+  if (rows === null) {
+    return (
+      <div role="status" aria-label="Loading institution dashboard" aria-busy="true">
+        <span className="sr-only">Loading institution dashboard…</span>
+        <InstitutionListSkeleton count={3} />
+      </div>
+    );
+  }
 
   const attestable = rows.filter(
     (r) => r.grant.status === "active" && r.terms[r.grant.next_term]?.status === "pending",

@@ -40,7 +40,7 @@ export default async function Dashboard() {
 
       <SettlementQueue due={due} />
 
-      <section className="space-y-3">
+      <section id="grants" className="scroll-mt-6 space-y-3">
         <h2 className="text-lg font-medium">Grants</h2>
         <GrantsList initialGrants={grants} />
       </section>

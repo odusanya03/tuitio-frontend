@@ -8,6 +8,7 @@ import { useTokenMetadataMap } from "./useTokenMetadata";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
 import { grantMatches } from "@/lib/search";
 import { formatTokenTotals } from "@/lib/token";
+import { GrantListSkeleton } from "./Skeleton";
 
 export function SponsorPortfolio() {
   const { address, connect, connecting } = useWallet();
@@ -36,7 +37,14 @@ export function SponsorPortfolio() {
   }
 
   if (error) return <p className="text-sm text-red-400">{error}</p>;
-  if (rows === null) return <p className="text-sm text-neutral-400">Loading…</p>;
+  if (rows === null) {
+    return (
+      <div role="status" aria-label="Loading your grants" aria-busy="true">
+        <span className="sr-only">Loading your grants…</span>
+        <GrantListSkeleton count={3} />
+      </div>
+    );
+  }
 
   if (rows.length === 0) {
     return (

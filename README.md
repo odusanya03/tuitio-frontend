@@ -35,10 +35,14 @@ through the Soroban contracts via a Freighter wallet.
   before paying the institution or refunding the sponsor. The admin address is
   read from the contract, so the UI cannot disagree with what the contract
   will accept.
-- **Institutions** — registered schools with verification status.
+- **Institutions** — registered schools with verification status and an
+  institution profile page listing its grants.
 - **Fund a grant** — the sponsor flow: pick a verified institution, name the
   student, set per-term amount and term count; the full commitment transfers
   into escrow on submission.
+- **Navigation & sharing** — breadcrumbs on grant/term/institution detail pages,
+  a Cmd/Ctrl+K command palette for fuzzy navigation, skeleton loading states
+  while data streams in, and Open Graph/Twitter card metadata on grant links.
 
 Writes go through the stellar-sdk contract `Client` with Freighter as the
 signer; reads come from the [`tuitio-backend`](https://github.com/tetedu/tuitio-backend) REST API.
