@@ -6,10 +6,15 @@ import { SiteNav } from "@/components/SiteNav";
 import { BackendStatus } from "@/components/BackendStatus";
 import { CommandPalette } from "@/components/CommandPalette";
 import { buildRootMetadata } from "@/lib/metadata";
+import { AnalyticsProvider } from "@/components/AnalyticsProvider";
+import { FeatureFlagProvider } from "@/components/FeatureFlagProvider";
+import { TestnetBanner } from "@/components/TestnetBanner";
 import {
   OfflineIndicator,
   ServiceWorkerRegistrar,
 } from "@/components/OfflineSupport";
+import { siteUrl } from "@/lib/brand";
+import { locale, t } from "@/lib/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -54,20 +59,24 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full bg-neutral-950 text-neutral-100">
         <WalletProvider>
-          <ServiceWorkerRegistrar />
-          <OfflineIndicator />
-          <BackendStatus />
-          <header className="border-b border-neutral-800">
-            <SiteNav />
-            <CommandPalette />
-          </header>
-          <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
-          <footer className="border-t border-neutral-800 py-6 text-center text-xs text-neutral-500">
-            Tuitio · milestone-gated tuition escrow · Stellar testnet
-          </footer>
+          <FeatureFlagProvider>
+            <TestnetBanner />
+            <ServiceWorkerRegistrar />
+            <OfflineIndicator />
+            <AnalyticsProvider />
+            <BackendStatus />
+            <header className="border-b border-neutral-800">
+              <SiteNav />
+              <CommandPalette />
+            </header>
+            <main className="mx-auto max-w-5xl px-6 py-8">{children}</main>
+            <footer className="border-t border-neutral-800 py-6 text-center text-xs text-neutral-500">
+              {t("app.footer")}
+            </footer>
+          </FeatureFlagProvider>
         </WalletProvider>
       </body>
     </html>
